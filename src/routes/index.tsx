@@ -807,11 +807,6 @@ function Index() {
               Djoloff Expo · Une invitation à se rencontrer
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              {eventConfig.contact !== "" && (
-                <a className="nav-link" href={eventConfig.contact}>
-                  Contact
-                </a>
-              )}
               {eventConfig.socialLinks.map((link) => (
                 <a
                   key={link.label}
