@@ -53,6 +53,8 @@ interface EventConfig {
 
 // Renseignez uniquement les informations officielles. Dates : AAAA-MM-JJ ; heures : HH:mm.
 // Les champs vides masquent les liens et affichent les états « À annoncer ».
+const publicSiteUrl = (import.meta.env["VITE_PUBLIC_SITE_URL"] ?? "").replace(/\/+$/u, "");
+
 export const eventConfig: EventConfig = {
   name: "Djoloff Expo",
   organizer: "Djoloff Relax",
@@ -72,12 +74,11 @@ export const eventConfig: EventConfig = {
   // Google Forms → Envoyer → icône lien : copier le lien accessible aux invités.
   googleFormPublicUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSdwnuYHzswqgbvEDdznMdCDEnRu2Moo-o8c2u0GxF3vbUNcTg/viewform?usp=publish-editor",
-  publicUrl: "https://djoloff-expo-2026.djoloffrelaxdeco.chatgpt.site/",
+  publicUrl: publicSiteUrl === "" ? "" : publicSiteUrl + "/",
   contact: "tel:+221775797911",
   emergencyPhone: "77 672 91 82",
   logo: "/brand/djoloff-expo.webp",
-  shareImage:
-    "https://djoloff-expo-2026.djoloffrelaxdeco.chatgpt.site/brand/djoloff-expo-partage.jpg",
+  shareImage: publicSiteUrl === "" ? "" : publicSiteUrl + "/brand/djoloff-expo-partage.jpg",
   program: [
     {
       title: "Cérémonie d’ouverture et cocktail",
